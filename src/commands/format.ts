@@ -1,7 +1,7 @@
 import type { HostInfo, NodeCheckResult, SiteCheckResult } from '../api/types';
 import type { HistoryEntry } from '../database/historyRepository';
 import type { MonitorStats } from '../database/monitorRepository';
-import { clip, joinLines } from '../utils/text';
+import { clip, joinLines, plural } from '../utils/text';
 import { formatDuration, parseDbTime } from '../utils/time';
 
 export function speedLabel(ms: number): string {
@@ -82,7 +82,7 @@ export function formatMonitorList(list: MonitorStats[], intervalMin: number, max
       `${i + 1}. ${m.url}`,
       `   ${statusOf(m)}`,
       m.uptime24h !== null &&
-        `   Аптайм за 24 ч: ${m.uptime24h.toFixed(m.uptime24h === 100 ? 0 : 1)}% (${m.checks24h} проверок)`,
+        `   Аптайм за 24 ч: ${m.uptime24h.toFixed(m.uptime24h === 100 ? 0 : 1)}% (${m.checks24h} ${plural(m.checks24h, ['проверка', 'проверки', 'проверок'])})`,
       m.avgResponseMs !== null && `   Среднее время ответа: ${m.avgResponseMs} мс`,
       m.sslDaysLeft !== null && `   SSL: осталось ${m.sslDaysLeft} дн.`,
     ]),

@@ -94,3 +94,11 @@ test('неизвестная команда', async () => {
 });
 
 test('upResult helper sanity', () => assert.equal(upResult('x').up, true));
+
+test('/watch сразу сохраняет первую проверку', async () => {
+  const { router } = setup();
+  await router.handle(1, '/watch a.example');
+  const list = await router.handle(1, '/list');
+  assert.match(list, /🟢 работает/);
+  assert.match(list, /Аптайм за 24 ч: 100% \(1 проверка\)/);
+});

@@ -1,3 +1,4 @@
+import { evaluateCheck } from '../services/monitorService';
 import { validateUrl } from '../utils/validation';
 import { summarizeCheck } from './format';
 import type { Command } from './types';
@@ -24,6 +25,9 @@ export const watchCommand: Command = {
 
     // Сразу проверяем, чтобы пользователь видел текущее состояние
     const first = await deps.siteChecker.check(arg);
+    const checkedAt = new Date();
+    const { state } = evaluateCheck({ ...added.monitor, vkUserId: userId }, first, checkedAt);
+    deps.monitors.recordCheck(added.monitor.id, first, state, checkedAt);
     const now = first.up
       ? `Сейчас сайт работает: ${first.statusCode}, ${first.responseMs} мс.`
       : `⚠️ Сейчас сайт не отвечает: ${first.error ?? 'нет ответа'}. Если так и останется — пришлю уведомление.`;
